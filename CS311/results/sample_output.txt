@@ -1,0 +1,36 @@
+Hidden machine (never shown to the learner):
+digraph hidden {
+  rankdir=LR;
+  node [shape=circle];
+  start [shape=point];
+  start -> 0;
+  0 [label="0"];
+  1 [label="1"];
+  0 -> 1 [label="coin/beep"];
+  0 -> 0 [label="push/alarm"];
+  1 -> 1 [label="coin/reject"];
+  1 -> 0 [label="push/open"];
+}
+
+Some sample runs of the hidden machine:
+  input ()                           -> output ()
+  input ('coin',)                    -> output ('beep',)
+  input ('coin', 'push')             -> output ('beep', 'open')
+  input ('push',)                    -> output ('alarm',)
+  input ('coin', 'coin', 'push')     -> output ('beep', 'reject', 'open')
+
+Learned machine:
+  state 0 --coin/beep--> state 1
+  state 0 --push/alarm--> state 0
+  state 1 --coin/reject--> state 1
+  state 1 --push/open--> state 0
+
+Learning statistics:
+  states in the learned model : 2
+  output queries (resets)     : 7
+  input symbols sent          : 14
+  equivalence queries         : 2
+  nodes in the observation tree: 8
+  rule applications           : {'R1': 1, 'R2': 3, 'R3': 3, 'R4': 2}
+
+Are the two machines equivalent? True
